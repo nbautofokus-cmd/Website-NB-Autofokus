@@ -173,18 +173,36 @@ const ctaBild = shootings.find(s => s.slug === 'autoshooting-3')!.cover;
       </div>
       <div class="container lp-cta__inner reveal">
         <h2 class="lp-cta__title">Schreib mir.</h2>
-        <p class="lp-cta__sub">Erzähl mir kurz, was du vorhast — Fahrzeug, Termin, Ort. Den Rest klären wir zusammen.</p>
-        <div class="lp-cta__actions">
-          <a href="/kontakt" class="btn btn--primary lp-cta__btn">
-            Anfrage senden
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <line x1="3" y1="8" x2="13" y2="8"/><polyline points="9,4 13,8 9,12"/>
-            </svg>
+
+        <div class="lp-cta__paths">
+          <a href="/kontakt?thema=auto" class="lp-cta__path">
+            <span class="lp-cta__path-label">Auto</span>
+            <span class="lp-cta__path-title">Autoshooting anfragen</span>
+            <span class="lp-cta__path-desc">Sag mir, welches Fahrzeug, wann und wo — Paket und Location klären wir zusammen.</span>
+            <span class="lp-cta__path-link">
+              Zur Anfrage
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="3" y1="8" x2="13" y2="8"/><polyline points="9,4 13,8 9,12"/>
+              </svg>
+            </span>
           </a>
-          <a href="https://instagram.com/nb_autofokus" class="lp-cta__ig" target="_blank" rel="noopener noreferrer">
-            Oder schau auf Instagram vorbei →
+
+          <a href="/kontakt?thema=event" class="lp-cta__path">
+            <span class="lp-cta__path-label">Event</span>
+            <span class="lp-cta__path-title">Eventbegleitung anfragen</span>
+            <span class="lp-cta__path-desc">Datum, Location und ungefährer Umfang reichen mir für ein Angebot.</span>
+            <span class="lp-cta__path-link">
+              Zur Anfrage
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="3" y1="8" x2="13" y2="8"/><polyline points="9,4 13,8 9,12"/>
+              </svg>
+            </span>
           </a>
         </div>
+
+        <a href="https://instagram.com/nb_autofokus" class="lp-cta__ig" target="_blank" rel="noopener noreferrer">
+          Oder schau auf Instagram vorbei →
+        </a>
       </div>
     </section>
 
@@ -441,21 +459,65 @@ const ctaBild = shootings.find(s => s.slug === 'autoshooting-3')!.cover;
   line-height: 0.9;
 }
 
-.lp-cta__sub {
-  color: var(--color-silver);
-  max-width: 44ch;
-}
-
-.lp-cta__actions {
-  display: flex;
-  align-items: center;
-  gap: var(--space-8);
-  flex-wrap: wrap;
-  justify-content: center;
+/* Zwei Wege: Auto und Event */
+.lp-cta__paths {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: var(--color-iron);
+  border: 1px solid var(--color-iron);
+  width: 100%;
+  max-width: 860px;
   margin-top: var(--space-4);
+  text-align: left;
 }
 
-.lp-cta__btn { min-width: 200px; justify-content: center; }
+.lp-cta__path {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  background: rgba(var(--shade), 0.72);
+  transition: background var(--transition-base);
+}
+
+.lp-cta__path:hover { background: rgba(var(--shade), 0.4); }
+
+.lp-cta__path-label {
+  font-size: var(--text-label);
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--color-signal);
+}
+
+.lp-cta__path-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 2.2vw, 1.9rem);
+  letter-spacing: 0.04em;
+  color: var(--color-white);
+  line-height: 1.05;
+}
+
+.lp-cta__path-desc {
+  font-size: var(--text-caption);
+  color: var(--color-silver);
+  line-height: 1.6;
+}
+
+.lp-cta__path-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+  font-size: var(--text-label);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-bone);
+  transition: gap var(--transition-base);
+}
+
+.lp-cta__path:hover .lp-cta__path-link { gap: var(--space-3); }
 
 .lp-cta__ig {
   font-size: var(--text-label);
@@ -493,6 +555,6 @@ const ctaBild = shootings.find(s => s.slug === 'autoshooting-3')!.cover;
 }
 
 @media (max-width: 600px) {
-  .lp-cta__actions { flex-direction: column; align-items: center; }
+  .lp-cta__paths { grid-template-columns: 1fr; }
 }
 </style>

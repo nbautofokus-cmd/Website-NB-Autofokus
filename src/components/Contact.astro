@@ -69,3 +69,13 @@ import '../styles/contact.css';
     </form>
   </div>
 </section>
+
+<script>
+  // ?thema=auto / ?thema=event wählt das passende Thema im Formular vor
+  const thema = new URLSearchParams(location.search).get('thema');
+  const select = document.querySelector<HTMLSelectElement>('#paket');
+  if (thema && select) {
+    const wunsch = thema === 'event' ? 'eventbegleitung' : thema === 'auto' ? 'M' : null;
+    if (wunsch && select.querySelector(`option[value="${wunsch}"]`)) select.value = wunsch;
+  }
+</script>
