@@ -1,7 +1,13 @@
 {
   "name": "nb-autofokus",
   "compatibility_date": "2026-12-18",
+  "main": "./worker/index.js",
+  "send_email": [
+    { "name": "EMAIL", "destination_address": "info@nb-autofokus.de" }
+  ],
   "assets": {
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/kontakt"],
     "directory": "./dist",
     "not_found_handling": "single-page-application"
   }

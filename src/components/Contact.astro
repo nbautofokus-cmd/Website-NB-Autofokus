@@ -28,20 +28,17 @@ import '../styles/contact.css';
 
     <form
       class="contact__form reveal reveal--delay-1"
-      action="https://api.staticforms.xyz/submit"
+      action="/api/kontakt"
       method="POST"
     >
-      <input type="hidden" name="accessKey" value="sf_17507717b1ebb1b800896151" />
-      <input type="hidden" name="replyTo" value="@" />
-      <input type="hidden" name="redirectTo" value="https://nb-autofokus.de/danke" />
       <div class="contact__row">
         <div class="contact__field">
           <label for="name">Name</label>
-          <input type="text" id="name" name="name" placeholder="Dein Name" required />
+          <input type="text" id="name" name="name" maxlength="120" placeholder="Dein Name" required />
         </div>
         <div class="contact__field">
           <label for="email">E-Mail</label>
-          <input type="email" id="email" name="email" placeholder="deine@email.de" required />
+          <input type="email" id="email" name="email" maxlength="254" placeholder="deine@email.de" required />
         </div>
       </div>
       <div class="contact__field">
@@ -57,7 +54,7 @@ import '../styles/contact.css';
       </div>
       <div class="contact__field">
         <label for="message">Nachricht</label>
-        <textarea id="message" name="message" rows="4" placeholder="Deine Idee, Wunschzeitraum, Location …"></textarea>
+        <textarea id="message" name="message" maxlength="5000" rows="4" placeholder="Deine Idee, Wunschzeitraum, Location …"></textarea>
       </div>
       <button type="submit" class="btn btn--primary contact__submit">
         Anfrage senden
