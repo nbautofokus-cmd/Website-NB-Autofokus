@@ -39,18 +39,25 @@ export default {
     const name = fields.get('name')?.trim();
     const email = fields.get('email')?.trim();
     const message = fields.get('message')?.trim() || '';
-    const selectedPackage = packages.get(fields.get('paket') || '');
+    const packageId = fields.get('paket') || '';
+    const selectedPackage = packages.get(packageId);
     if (!name || name.length > 120 || !email || email.length > 254 ||
         !/^[^\s@<>(),;:"]+@[^\s@<>(),;:"]+\.[^\s@<>(),;:"]+$/.test(email) ||
         message.length > 5000 || !selectedPackage) {
       return new Response('Bitte gehe zurück und prüfe deine Angaben.', { status: 400 });
+    }
+    let subject = 'Anfrage bei NB Autofokus';
+    if (['S', 'M', 'L'].includes(packageId)) {
+      subject = `Shooting-Anfrage bei NB Autofokus – ${selectedPackage}`;
+    } else if (packageId === 'eventbegleitung') {
+      subject = 'Eventanfrage bei NB Autofokus';
     }
     try {
       await env.EMAIL.send({
         from: 'kontakt@formular.nb-autofokus.de',
         to: recipient,
         replyTo: email,
-        subject: 'Neue Kontaktanfrage über NB Autofokus',
+        subject,
         text: [`Name: ${name}`, `E-Mail: ${email}`, `Paket: ${selectedPackage}`, '', message].join('\n'),
       });
     } catch {
