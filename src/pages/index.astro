@@ -75,23 +75,6 @@ const ctaBild = shootings.find(s => s.slug === 'autoshooting-3')!.cover;
     <!-- ─── Hero ──────────────────────────────────────────── -->
     <Hero />
 
-    <!-- ─── Über mich ───────────────────────────────────────── -->
-    <section class="section lp-about">
-      <div class="container lp-about__layout">
-        <div class="lp-about__portrait reveal">
-          <Image src={portrait} alt="Nicolai Biehl — NB Autofokus" width={700} height={900} loading="eager" format="webp" quality={82} />
-        </div>
-        <div class="lp-about__text reveal reveal--delay-1">
-          <span class="section-label">Dein Fotograf</span>
-          <h2 class="h-section">Nicolai Biehl.</h2>
-          <p class="lp-about__lead">Ich bin Fotograf im Rhein-Main-Gebiet — spezialisiert auf Autofotografie und Eventbegleitung. Neben privaten Shootings bin ich regelmäßig für die Firma Kickdown im Einsatz und arbeite außerdem als Pressefotograf für die Agentur 5VISION.</p>
-          <div class="lp-about__cta">
-            <a href="/infos/ueber-mich" class="btn">Mehr über mich</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- ─── Services ──────────────────────────────────────── -->
     <section class="section lp-services">
       <div class="container">
@@ -160,6 +143,23 @@ const ctaBild = shootings.find(s => s.slug === 'autoshooting-3')!.cover;
             </div>
           </a>
         ))}
+      </div>
+    </section>
+
+    <!-- ─── Über mich ───────────────────────────────────────── -->
+    <section class="section lp-about">
+      <div class="container lp-about__layout">
+        <div class="lp-about__portrait reveal">
+          <Image src={portrait} alt="Nicolai Biehl — NB Autofokus" width={700} height={900} loading="lazy" format="webp" quality={82} />
+        </div>
+        <div class="lp-about__text reveal reveal--delay-1">
+          <span class="section-label">Dein Fotograf</span>
+          <h2 class="h-section">Nicolai Biehl.</h2>
+          <p class="lp-about__lead">Ich bin Fotograf im Rhein-Main-Gebiet — spezialisiert auf Autofotografie und Eventbegleitung. Neben privaten Shootings bin ich regelmäßig für die Firma Kickdown im Einsatz und arbeite außerdem als Pressefotograf für die Agentur 5VISION.</p>
+          <div class="lp-about__cta">
+            <a href="/infos/ueber-mich" class="btn">Mehr über mich</a>
+          </div>
+        </div>
       </div>
     </section>
 

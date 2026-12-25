@@ -7,8 +7,7 @@ import '../styles/contact.css';
       <span class="section-label">Kontakt</span>
       <h1 class="h-section">Lass uns deine<br/>Vorstellungen<br/>in Szene setzen.</h1>
       <p class="contact__lead">
-        Schick mir deine Idee und deinen Wunschzeitraum — ich melde
-        mich meist innerhalb von 24 Stunden zurück.
+        Erzähl mir von deiner Idee. Ich antworte meist innerhalb von 24 Stunden.
       </p>
       <div class="contact__links">
         <a class="contact__link" href="mailto:info@nb-autofokus.de">
@@ -41,16 +40,31 @@ import '../styles/contact.css';
           <input type="email" id="email" name="email" maxlength="254" placeholder="deine@email.de" required />
         </div>
       </div>
-      <div class="contact__field">
-        <label for="paket">Was darf's sein</label>
-        <select id="paket" name="paket">
-          <option value="">Bitte wählen …</option>
-          <option value="S">Paket S</option>
-          <option value="M">Paket M</option>
-          <option value="L">Paket L</option>
-          <option value="eventbegleitung">Eventbegleitung</option>
-          <option value="custom">Individuell / Auf Anfrage</option>
-        </select>
+      <fieldset class="contact__packages">
+        <legend>Was darf’s sein?</legend>
+        <div class="contact__choices">
+          {[
+            ['S', 'Paket S'], ['M', 'Paket M'], ['L', 'Paket L'],
+            ['eventbegleitung', 'Eventbegleitung'], ['custom', 'Individuell / Auf Anfrage'],
+          ].map(([value, label]) => (
+            <label class="contact__choice">
+              <input type="radio" name="paket" value={value} />
+              <span>{label}</span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+      <div class="contact__field contact__vehicle">
+        <label for="vehicle">Welches Fahrzeug möchtest du fotografieren lassen?</label>
+        <input type="text" id="vehicle" name="vehicle" maxlength="160" placeholder="z. B. Mazda MX-5" />
+      </div>
+      <div class="contact__field contact__event">
+        <label for="event-date">Wann findet das Event statt?</label>
+        <input type="date" id="event-date" name="eventDate" />
+      </div>
+      <div class="contact__field contact__event">
+        <label for="event-location">Wo findet das Event statt?</label>
+        <input type="text" id="event-location" name="eventLocation" maxlength="160" placeholder="Stadt oder Location" />
       </div>
       <div class="contact__field">
         <label for="message">Nachricht</label>
@@ -70,9 +84,24 @@ import '../styles/contact.css';
 <script>
   // ?thema=auto / ?thema=event wählt das passende Thema im Formular vor
   const thema = new URLSearchParams(location.search).get('thema');
-  const select = document.querySelector<HTMLSelectElement>('#paket');
-  if (thema && select) {
-    const wunsch = thema === 'event' ? 'eventbegleitung' : thema === 'auto' ? 'M' : null;
-    if (wunsch && select.querySelector(`option[value="${wunsch}"]`)) select.value = wunsch;
+  const value = thema === 'event' ? 'eventbegleitung' : thema === 'auto' ? 'M' : null;
+  if (value) {
+    const radio = document.querySelector<HTMLInputElement>(`input[name="paket"][value="${value}"]`);
+    if (radio) radio.checked = true;
+  }
+  const form = document.querySelector<HTMLFormElement>('.contact__form');
+  const message = form?.querySelector<HTMLTextAreaElement>('#message');
+  const label = message?.labels[0];
+  if (form && message && label) {
+    const defaultLabel = label.textContent;
+    const defaultPlaceholder = message.placeholder;
+    const updatePrompt = () => {
+      const custom = form.querySelector('input[value="custom"]:checked');
+      label.textContent = custom ? 'Was hast du vor?' : defaultLabel;
+      message.placeholder = custom ? 'Erzähl mir kurz von deiner Idee …' : defaultPlaceholder;
+    };
+    form.addEventListener('change', updatePrompt);
+    window.addEventListener('pageshow', updatePrompt);
+    updatePrompt();
   }
 </script>

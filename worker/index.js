@@ -46,8 +46,26 @@ export default {
         message.length > 5000 || !selectedPackage) {
       return new Response('Bitte gehe zurück und prüfe deine Angaben.', { status: 400 });
     }
+    const details = [`Name: ${name}`, `E-Mail: ${email}`, `Paket: ${selectedPackage}`];
+    const eventDate = fields.get('eventDate');
+    if (packageId === 'eventbegleitung' && eventDate) {
+      const date = new Date(eventDate + 'T00:00:00Z');
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(eventDate) || !Number.isFinite(date.getTime()) ||
+          date.toISOString().slice(0, 10) !== eventDate) {
+        return new Response('Bitte prüfe das Eventdatum.', { status: 400 });
+      }
+      details.push(`Eventdatum: ${eventDate.split('-').reverse().join('.')}`);
+    }
     let subject = 'Anfrage bei NB Autofokus';
-    if (['S', 'M', 'L'].includes(packageId)) {
+    const isShooting = ['S', 'M', 'L'].includes(packageId);
+    const vehicle = isShooting ? fields.get('vehicle')?.trim() : '';
+    const location = packageId === 'eventbegleitung' ? fields.get('eventLocation')?.trim() : '';
+    if ((vehicle && vehicle.length > 160) || (location && location.length > 160)) {
+      return new Response('Bitte kürze die Fahrzeug- oder Ortsangabe.', { status: 400 });
+    }
+    if (vehicle) details.push(`Fahrzeug: ${vehicle}`);
+    if (location) details.push(`Veranstaltungsort: ${location}`);
+    if (isShooting) {
       subject = `Shooting-Anfrage bei NB Autofokus – ${selectedPackage}`;
     } else if (packageId === 'eventbegleitung') {
       subject = 'Eventanfrage bei NB Autofokus';
@@ -58,7 +76,7 @@ export default {
         to: recipient,
         replyTo: email,
         subject,
-        text: [`Name: ${name}`, `E-Mail: ${email}`, `Paket: ${selectedPackage}`, '', message].join('\n'),
+        text: [...details, '', message].join('\n'),
       });
     } catch {
       return new Response('Der Versand ist fehlgeschlagen. Bitte versuche es erneut oder schreibe an info@nb-autofokus.de.', { status: 502 });

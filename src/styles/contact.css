@@ -54,6 +54,7 @@
   gap: var(--space-2);
 }
 
+.contact__packages legend,
 .contact__field label {
   font-size: var(--text-label);
   letter-spacing: 0.28em;
@@ -62,7 +63,6 @@
 }
 
 .contact__field input,
-.contact__field select,
 .contact__field textarea {
   background: var(--color-graphite);
   border: 1px solid var(--color-iron);
@@ -82,7 +82,6 @@
 }
 
 .contact__field input:focus,
-.contact__field select:focus,
 .contact__field textarea:focus {
   border-color: var(--color-signal);
 }
@@ -92,17 +91,61 @@
   min-height: 120px;
 }
 
-.contact__field select {
-  cursor: pointer;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpolyline points='2,4 6,8 10,4' fill='none' stroke='%236B6B6B' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");
-  background-repeat: no-repeat;
-  background-position: right 1rem center;
-  padding-right: 2.5rem;
+.contact__packages {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
 }
 
-.contact__field select option {
+.contact__choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+
+.contact__choice {
+  position: relative;
+  cursor: pointer;
+}
+
+.contact__choice input {
+  position: absolute;
+  opacity: 0;
+}
+
+.contact__choice span {
+  display: block;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--color-iron);
   background: var(--color-graphite);
   color: var(--color-bone);
+}
+
+.contact__choice:hover span,
+.contact__choice input:checked + span {
+  border-color: var(--color-signal);
+}
+
+.contact__choice input:checked + span {
+  background: var(--color-signal);
+  color: var(--color-coal);
+}
+
+.contact__choice input:focus-visible + span {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+.contact__vehicle,
+.contact__event {
+  display: none;
+}
+
+.contact__form:has(:is([value="S"], [value="M"], [value="L"]):checked) .contact__vehicle,
+.contact__form:has(input[value="eventbegleitung"]:checked) .contact__event {
+  display: flex;
 }
 
 .contact__submit {
